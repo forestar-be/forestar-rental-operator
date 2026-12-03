@@ -16,3 +16,5 @@ facts from the library's source projects.
 
 Use `.agents/guides/memory.md` for the read/write/review protocol. Choose one runtime
 variant and record its commands in the project's instructions.
+
+- [E-mail du terrain en conflit](e-mail-terrain-conflit.md) — message affiché quand l'e-mail saisi appartient à une autre fiche client

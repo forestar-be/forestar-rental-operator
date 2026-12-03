@@ -17,6 +17,7 @@ import {
   updateMachineRentalState,
 } from '../utils/api';
 import { MachineRentalWithMachineRented } from '../utils/types';
+import { decodeClientProblem } from '@forestar-be/core';
 import { toast } from 'react-toastify';
 import './RentalDetail.css';
 import { Document } from '@react-pdf/renderer';
@@ -363,7 +364,15 @@ const RentalDetail = (): JSX.Element => {
       toast.success('Email envoyé avec succès');
     } catch (error) {
       console.error('Failed to send email:', error);
-      toast.error("Erreur lors de l'envoi de l'email");
+      // E-mail déjà pris par une autre fiche client : le serveur répond 409
+      // `client_conflict` avec un message prêt à afficher, sans rien d'autre
+      // (pas de coordonnées de l'autre client sur le terrain).
+      const problem = decodeClientProblem(error);
+      toast.error(
+        problem?.code === 'client_conflict'
+          ? problem.message
+          : "Erreur lors de l'envoi de l'email",
+      );
     } finally {
       setLoadingSendEmail(false);
     }
