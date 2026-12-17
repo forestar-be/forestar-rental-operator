@@ -18,6 +18,8 @@ export interface MachineRental {
   clientAddress: string;
   clientPostal: string;
   clientCity: string;
+  /** Fiche client reliée (FORESTAR-248) ; son numéro s'imprime sur le contrat (FORESTAR-249). */
+  clientId?: number | null;
   status: 'PENDING_APPROVAL' | 'PAYMENT_PENDING' | 'PAID' | 'CANCELLED';
   paymentAmount?: number | null;
   paymentDueAt?: Date | null;

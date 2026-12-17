@@ -277,6 +277,10 @@ const TermsDocument: React.FC<TermsDocumentProps> = ({
             <Text style={styles.text}>
               Nom: {customerName || 'Non spécifié'}
             </Text>
+            {rental.clientId ? (
+              // FORESTAR-249 (P-6) : le client le redonne la fois suivante.
+              <Text style={styles.text}>N° client: {rental.clientId}</Text>
+            ) : null}
             <Text style={styles.text}>
               Email: {rental.clientEmail || 'Non spécifié'}
             </Text>
